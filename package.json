@@ -1,0 +1,68 @@
+{
+  "name": "MarkdownRealPreview",
+  "displayName": "Markdown Real Preview",
+  "description": "Typora-like real-time Markdown preview — edit and preview in the same view",
+  "version": "1.0.0",
+  "publisher": "MarkdownRealPreview",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "MarkdownRealPreview.editor",
+        "displayName": "Markdown Real Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "MarkdownRealPreview.openPreview",
+        "title": "Open with Markdown Real Preview"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "MarkdownRealPreview.openPreview",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "MarkdownRealPreview.openPreview",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "vditor": "^3.11.2"
+  }
+}

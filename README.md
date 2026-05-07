@@ -5,6 +5,7 @@
 [![VS Code](https://img.shields.io/badge/VS%20Code-^1.85-blue)](https://code.visualstudio.com/)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![Vditor](https://img.shields.io/badge/engine-Vditor%203-orange)](https://github.com/Vanessa219/vditor)
+[![GitHub](https://img.shields.io/badge/GitHub-enjoyerist%2FMarkdownRealPreview-black)](https://github.com/enjoyerist/MarkdownRealPreview)
 
 ---
 
@@ -17,30 +18,29 @@
 - Supports headings / bold / italic / code blocks / blockquotes / tables / horizontal rules / links / images
 - KaTeX math, Mermaid diagrams, code syntax highlighting
 - Auto-syncs edits back to the `.md` file
-
+-
 ## Installation
 
-### Option 1: Install VSIX (Recommended for testers)
+### Option 1: Install VSIX
 
-1. Download `MarkdownRealPreview-*.vsix`
+1. Download `MarkdownRealPreview-*.vsix` from [Releases](https://github.com/enjoyerist/MarkdownRealPreview/releases)
 2. In VS Code: `Ctrl+Shift+P` → `Extensions: Install from VSIX`
 3. Select the `.vsix` file
-4. Restart VS Code or `Reload Window`
+4. Reload Window
 
-Or via CLI:
 ```bash
-code --install-extension MarkdownRealPreview-1.0.0.vsix
+code --install-extension MarkdownRealPreview-1.0.1.vsix
 ```
 
 ### Option 2: Build from source
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/enjoyerist/MarkdownRealPreview.git
 cd MarkdownRealPreview
 npm install
 npm run compile
 npx vsce package --allow-missing-repository
-code --install-extension MarkdownRealPreview-1.0.0.vsix
+code --install-extension MarkdownRealPreview-1.0.1.vsix
 ```
 
 ## Usage
@@ -87,16 +87,16 @@ MarkdownRealPreview/
 
 ## Tech Details
 
-| Concern | Solution |
-|---------|----------|
-| Editor engine | Vditor wysiwyg mode |
-| Theme | Mdmdt dark theme + transparent background override |
-| Undo/Redo | Delegated to VS Code TextDocumentEdit |
-| Sync debounce | 300ms |
+| Concern         | Solution                                            |
+| --------------- | --------------------------------------------------- |
+| Editor engine   | Vditor wysiwyg mode                                 |
+| Theme           | Mdmdt dark theme + transparent background override  |
+| Undo/Redo       | Delegated to VS Code TextDocumentEdit               |
+| Sync debounce   | 300ms                                               |
 | Loop prevention | Three-layer dedup (Vditor → Provider → changeSub) |
-| Newline compat | `\r\n` ↔ `\n` normalization |
-| Image paths | `asWebviewUri` relative path conversion |
-| Activation | `onLanguage:markdown` lazy load |
+| Newline compat  | `\r\n` ↔ `\n` normalization                    |
+| Image paths     | `asWebviewUri` relative path conversion           |
+| Activation      | `onLanguage:markdown` lazy load                   |
 
 ## License
 
@@ -120,27 +120,28 @@ MIT
 
 ## 安装
 
-### 方式一：安装 VSIX（推荐）
+### 方式一：安装 VSIX
 
 1. 下载 `MarkdownRealPreview-*.vsix`
 2. VS Code 中按 `Ctrl+Shift+P` → `Extensions: Install from VSIX`
 3. 选择 `.vsix` 文件
-4. 重启 VS Code 或 `Reload Window`
+4. `Reload Window`
 
 命令行：
+
 ```bash
-code --install-extension MarkdownRealPreview-1.0.0.vsix
+code --install-extension MarkdownRealPreview-1.0.1.vsix
 ```
 
 ### 方式二：从源码构建
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/enjoyerist/MarkdownRealPreview.git
 cd MarkdownRealPreview
 npm install
 npm run compile
 npx vsce package --allow-missing-repository
-code --install-extension MarkdownRealPreview-1.0.0.vsix
+code --install-extension MarkdownRealPreview-1.0.1.vsix
 ```
 
 ## 使用方法
@@ -187,16 +188,16 @@ MarkdownRealPreview/
 
 ## 技术细节
 
-| 关注点 | 方案 |
-|--------|------|
-| 编辑器引擎 | Vditor wysiwyg 模式 |
-| 主题 | Mdmdt 暗色主题 + 透明背景覆盖 |
-| 撤销/重做 | 托管给 VS Code TextDocumentEdit |
-| 同步防抖 | 300ms |
-| 回环防护 | 三层去重（Vditor → Provider → changeSub） |
-| 换行符兼容 | `\r\n` ↔ `\n` 归一化 |
-| 图片路径 | `asWebviewUri` 转换相对路径 |
-| 激活时机 | `onLanguage:markdown` 按需加载 |
+| 关注点     | 方案                                        |
+| ---------- | ------------------------------------------- |
+| 编辑器引擎 | Vditor wysiwyg 模式                         |
+| 主题       | Mdmdt 暗色主题 + 透明背景覆盖               |
+| 撤销/重做  | 托管给 VS Code TextDocumentEdit             |
+| 同步防抖   | 300ms                                       |
+| 回环防护   | 三层去重（Vditor → Provider → changeSub） |
+| 换行符兼容 | `\r\n` ↔ `\n` 归一化                   |
+| 图片路径   | `asWebviewUri` 转换相对路径               |
+| 激活时机   | `onLanguage:markdown` 按需加载            |
 
 ## 许可证
 

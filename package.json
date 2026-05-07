@@ -1,8 +1,8 @@
 {
   "name": "MarkdownRealPreview",
   "displayName": "Markdown Real Preview",
-  "description": "Typora-like real-time Markdown preview — edit and preview in the same view",
-  "version": "1.0.0",
+  "description": "Typora-style WYSIWYG Markdown editor for VS Code — type Markdown, see it rendered instantly",
+  "version": "1.0.1",
   "publisher": "MarkdownRealPreview",
   "engines": {
     "vscode": "^1.85.0"
